@@ -24,3 +24,48 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Glitter & Sparkle Effects */
+.glitter-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: transparent;
+}
+.glitter-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="2" fill="%23fff" fill-opacity="0.7"/><circle cx="50" cy="30" r="1.5" fill="%23fff" fill-opacity="0.5"/><circle cx="80" cy="80" r="2.5" fill="%23fff" fill-opacity="0.6"/><circle cx="120" cy="60" r="1.2" fill="%23fff" fill-opacity="0.4"/><circle cx="200" cy="100" r="2" fill="%23fff" fill-opacity="0.7"/></svg>');
+  background-repeat: repeat;
+  opacity: 0.7;
+  animation: glitter-move 6s linear infinite;
+}
+
+@keyframes glitter-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
+
+.drop-shadow-glitter {
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 12px #f0f)
+    drop-shadow(0 0 2px #ff69b4);
+}
+
+.animate-glitter {
+  animation: glitter-text 2.5s infinite linear alternate;
+}
+
+@keyframes glitter-text {
+  0% {
+    text-shadow: 0 0 8px #fff, 0 0 16px #f0f, 0 0 2px #ff69b4;
+  }
+  100% {
+    text-shadow: 0 0 16px #fff, 0 0 32px #f0f, 0 0 4px #ff69b4;
+  }
+}
